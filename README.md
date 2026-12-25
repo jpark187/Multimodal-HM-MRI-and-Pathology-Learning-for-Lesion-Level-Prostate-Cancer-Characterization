@@ -247,7 +247,7 @@ The `inputs` step (PC only) wrote the reduced label sheet and gold labels used o
 ## Compute resources
 
 Requested resources come from each script's `#SBATCH` lines; peak RAM and run time are the largest
-values Slurm recorded over completed runs (Oct–Dec 2026). Only feature extraction needs a GPU.
+values Slurm recorded over completed runs (Oct–Dec 2026). Only feature extraction needs a GPU. `job_usage_summary.py` rebuilds the peak-RAM and run-time columns from the Slurm job history.
 
 | Step | Slurm job | Partition | GPU | CPUs | RAM requested | Peak RAM used | Longest run |
 |---|---|---|---|---|---|---|---|
