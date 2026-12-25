@@ -1,0 +1,10 @@
+# Lesion-to-tumor matcher (pcgrade.labels.lesion_matching). Weights and tier thresholds were chosen on 2026-10-18 by a
+# perturbation simulation with leave-one-patient-out selection (archive/scripts/22_location_size_matcher.py) and are frozen.
+weights: {ring: 3.0, lat: 1.0, size: 2.0, rank: 1.0}
+anchor_tiers:                 # location-only step whose gold/high pairs fit the size calibration
+  high: {margin: 0.75, cost: 0.6}
+  likely: {margin: 0.25, cost: 1.5}
+tiers:                        # final location + size step
+  high: {margin: 1.25, cost: 99.0}
+  likely: {margin: 0.5, cost: 99.0}
+labelled_tiers: [gold, high, likely]

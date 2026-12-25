@@ -1,0 +1,30 @@
+# All locations in one place. Relative paths are relative to the project root (gleason_mri/).
+# The top level is the lab PC. Run with PCGRADE_MACHINE=randi to use the `machines.randi` entries instead.
+mri_root: '<MRI_SHARE>'   # the ONLY share folder code may read
+mri_glob: '*.mat'
+local_samples: '<LOCAL_PATH>'      # 5 local .mat files for the pilot (--source local)
+
+label_sheet: '<LOCAL_PATH>'
+gold_labels: '<LOCAL_PATH>'
+
+pathology_tiles: null       # team tile table (one row per tile with tumour id); on the cluster only
+pathology_sharpness: null
+pathology_min_sharpness: null
+pathology_features: null    # HistoEncoder features, <lab patient>/<slide>.npz; on the cluster only
+
+data_dir: data
+outputs_dir: outputs
+
+runtime:
+  seed: 0
+  num_threads: 8        # set to your physical core count; fixed for reproducibility
+
+machines:
+  randi:
+    mri_root: <DATA_DIR>/HM-MRI_data   # the ONLY MRI folder on the cluster
+    label_sheet: data/inputs/label_sheet.xlsx     # reduced copy written on the PC by prepare_data.py --step inputs
+    gold_labels: data/inputs/gold_labels.csv
+    pathology_tiles: <TILING_DIR>/labels/lesion_tiles.csv
+    pathology_sharpness: <SHARED_DIR>/labels/sharpness
+    pathology_min_sharpness: 668
+    pathology_features: <SHARED_DIR>/features/256px_256um

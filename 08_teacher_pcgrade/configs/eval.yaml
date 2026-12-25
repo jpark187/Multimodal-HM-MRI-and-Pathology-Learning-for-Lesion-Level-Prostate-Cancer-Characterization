@@ -1,0 +1,3 @@
+splits: {file: data/splits/cv5_r10.json, n_splits: 5, n_repeats: 10, seed0: 0, stratify_on: gs_class}
+bootstrap: {n: 2000, level: patient, seed: 0}
+reference_model: mpmri_radiomics

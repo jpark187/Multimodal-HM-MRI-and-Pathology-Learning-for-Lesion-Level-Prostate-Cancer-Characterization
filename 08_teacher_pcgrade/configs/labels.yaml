@@ -1,0 +1,20 @@
+# Label source, confirmed 2026-10-14 by archive/scripts/00_detect_labels.py and an exact match with the gold labels
+# (10/10 tumors). The file location is `label_sheet` in paths.yaml. Case-Id '<case_id>' -> <patient_id>, '<case_id>' -> <patient_id>.
+sheet: '<name> Gleason Grade Data'
+level: tumor
+columns:
+  case_id: 'Case-Id'
+  tumor_no: 'Tumor Id'
+  gleason_pair: 'GS Breakdown'
+  gleason_sum: 'GS total'
+  stage: 'T-Stages'
+  dominant: 'Is dominant'
+  location: 'Location'
+  dim: 'Dim (cm)'
+case_id_prefix: {'<protocol>': <cohort>, '<protocol>': <cohort>}
+# Pattern pairs that replace the sheet value, keyed by path_tumor_id (corrected by the user 2026-11-09: the dominant
+# tumor of <patient_id> and <patient_id> is 4+3, the sheet says 3+4).
+overrides:
+  <tumor_id>: '4+3'
+  <tumor_id>: '4+3'
+
